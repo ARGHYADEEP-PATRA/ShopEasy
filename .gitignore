@@ -22,3 +22,6 @@ tmp/
 # IDE folders
 .vscode/
 .idea/
+
+config.env
+
