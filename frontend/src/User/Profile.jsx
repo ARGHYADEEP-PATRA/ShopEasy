@@ -1,0 +1,57 @@
+import React from 'react'
+import '../UserStyles/Profile.css'
+import { Link, useNavigate } from 'react-router-dom'
+import {useSelector} from 'react-redux'
+import PageTitle from '../Components/PageTitle'
+import Loader from '../Components/Loader'
+import { useEffect } from 'react'
+
+function Profile() {
+    const nevigate=useNavigate()
+    const {loading,isAuthenticated,user}=useSelector(state=>state.user)
+    // console.log(user)
+    useEffect(()=>{
+      if(!isAuthenticated)
+      {
+          nevigate('/login')
+      }
+    },[isAuthenticated])
+  return (
+    <>
+    {loading?(<Loader/>):(
+        <div>
+            <PageTitle title={`${user?.name } Profile`}/>
+            <div className="profile-container">
+                <div className="profile-image">
+                    <h1 className="profile-heading">My Profile</h1>
+                    <img src={user?.avatar?.url} alt="User Profile" className="profile-img" />
+                    <Link to="/profile/update">Edit Profile</Link>
+    
+                </div>
+                <div className="profile-details">
+                    <div className="profile-detail">
+                        <h2>Username:</h2>
+                        <p>{user?.name}</p>
+                    </div>
+                    <div className="profile-detail">
+                        <h2>Email:</h2>
+                        <p>{user?.email}</p>
+                    </div>
+                    <div className="profile-detail">
+                        <h2>Joined on:</h2>
+                        <p>{user?.createdAt?String(user?.createdAt).substring(0,10)  :'N/A'}</p>
+                    </div>
+                </div>
+                <div className="profile-buttons">
+                    <Link to="/orders/user">My Orders</Link>
+                    <Link to="/password/update">Change Password</Link>
+                </div>
+            </div>
+        </div>
+    )}
+
+    </>
+  )
+}
+
+export default Profile

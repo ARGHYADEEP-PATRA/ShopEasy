@@ -1,0 +1,31 @@
+import HandleError from "../utils/handleError.js"
+
+
+
+
+export default (err,req,res,next)=>{
+   err.statusCode=err.statusCode || 500
+   err.message=err.message || "Internal server error"
+
+    if(err.name=='CastError')   //handling mongodb error
+    {
+      const message=`This is invalid resource ${err.path}`
+      err=new HandleError(message,404)
+    }
+
+    //Duplicate key error
+    if(err.code===11000)
+    {
+      const message=`this ${Object.keys(err.keyValue)} is already registered.Please Login to continue`
+      err=new HandleError(message,400)
+
+    }
+
+   res.status(err.statusCode)
+   .json({
+    success:false,
+    message:err.message
+   
+   })
+}
+
