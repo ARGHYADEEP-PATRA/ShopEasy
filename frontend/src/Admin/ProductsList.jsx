@@ -7,6 +7,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchAdminProducts, removeError } from '../features/admin/adminSlice'
 import { toast } from 'react-toastify'
 import Loader from '../Components/Loader'
+import { Link } from 'react-router-dom'
+import { Delete, Edit } from '@mui/icons-material'
 
 function ProductsList() {
 
@@ -76,7 +78,18 @@ function ProductsList() {
                   <td>{item.category}</td>
                   <td>{item.stock}</td>
                   <td>{new Date(item.createdAt).toLocaleString()}</td>
-                  <td>{}</td>
+                  <td><Link
+                          className="action-icon edit-icon"
+                          to={`/admin/product/${item._id}`}
+                        >
+                          <Edit />
+                        </Link>
+                        <Link
+                          className="action-icon delete-icon"
+                          to={`/admin/product/${item._id}`}
+                        >
+                          <Delete />
+                        </Link></td>
                 </tr>
 
               ))

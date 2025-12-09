@@ -13,7 +13,7 @@ import { addItemsToCart, removeMessage,removeSuccess as cartRemoveSuccess, remov
 
 function ProductDetails() {
     const [userRating, setUserRating] = useState(0)
-    const [selectedImage,setSelectedImage]=useState("")
+    const [selectedImage,setSelectedImage]=useState("f")
     const [comment,setComment]=useState("")
     const [quantity, setQuantity] = useState(1)
     const handleRatingChange = (newRating) => {
@@ -109,7 +109,7 @@ function ProductDetails() {
     },[reviewSuccess,id])
 
     useEffect(()=>{
-       if(product&&product.images.length>0)
+       if(product&&product?.images?.length>0)
        {
         setSelectedImage(product.images[0].url)
        }
@@ -148,7 +148,7 @@ function ProductDetails() {
                             {
                                 product.images.map((img,index)=>(
 
-                                    <img src={img.url} alt={`Thumbnail Image ${index+1}`} className='thumbnail-image' onClick={()=>setSelectedImage(img.url)} />
+                                    <img key={img.url} src={img.url} alt={`Thumbnail Image ${index+1}`} className='thumbnail-image' onClick={()=>setSelectedImage(img.url)} />
                                 ))
                             }
                         </div>}

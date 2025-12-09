@@ -9,6 +9,9 @@ import { toast } from 'react-toastify'
 
 
 function CreateProduct() {
+
+    
+    const {success,loading,error}=useSelector(state=>state.admin)
     const [name,setName]=useState("")
     const [price,setPrice]=useState("")
     const [description,setDescription]=useState("")
@@ -20,12 +23,11 @@ function CreateProduct() {
 
     const categories=['Glass','Shirt','Mobile','Dress','Laptop','T-Shirt','Toy']
 
-    const {success,loading,error}=useSelector(state=>state.admin)
     const dispatch=useDispatch()
-    console.log(loading)
+    // console.log(loading)
 
     const createProductSubmit=(e)=>{
-        console.log("first")
+        // console.log("first")
         e.preventDefault()
         const myForm=new FormData()
         myForm.set('name',name)
@@ -38,7 +40,7 @@ function CreateProduct() {
         image.forEach((img)=>{
             myForm.append("image",img)
         })
-        console.log("confirm1")
+        // console.log("confirm1")
         dispatch(createProduct(myForm))
     }
 

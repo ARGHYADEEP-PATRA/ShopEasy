@@ -26,15 +26,36 @@ export const createProduct=createAsyncThunk('admin/createProduct',async(productD
                 'Content-Type':'multipart/form-data'
             }
         }
-        console.log("confirm2")
+       
 
         const {data}=await axios.post("/api/v1/admin/product/create",productData,config)
-           console.log("confirm3")
+          
         return data
 
     }catch(error)
     {
         return rejectWithValue(error.response.data||"Product Creation Failed ")
+    }
+})
+
+
+
+export const updateProduct=createAsyncThunk('admin/updateProduct',async({id,productData},{rejectWithValue})=>{
+    try{
+        const config={
+            headers:{
+                'Content-Type':'multipart/form-data'
+            }
+        }
+        console.log("confirm2")
+
+        const {data}=await axios.put(`/api/v1/admin/product/${id}`,productData,config)
+           console.log("confirm3")
+        return data
+
+    }catch(error)
+    {
+        return rejectWithValue(error.response.data||"Product Update Failed ")
     }
 })
 
@@ -44,7 +65,8 @@ const adminSlice=createSlice({
         products:[],
         success:false,
         loading:false,
-        error:null
+        error:null,
+        product:{}
     },
     reducers:{
         removeError:(state)=>{
@@ -80,7 +102,7 @@ const adminSlice=createSlice({
             state.loading=true
             state.error=null
 
-            console.log(true)
+            // console.log(true)
 
           })
           .addCase(createProduct.fulfilled,(state,action)=>{
@@ -89,7 +111,6 @@ const adminSlice=createSlice({
             state.error=null
             state.products.push(action.payload.product)
             console.log(state.products)
-
             
           })
           .addCase(createProduct.rejected,(state,action)=>{
@@ -98,6 +119,32 @@ const adminSlice=createSlice({
             state.error=action.payload
             
           })
+
+
+
+          .addCase(updateProduct.pending,(state)=>{
+            state.loading=true
+            state.error=null
+
+            console.log(true)
+
+          })
+          .addCase(updateProduct.fulfilled,(state,action)=>{
+            state.loading=false
+            state.success=action.payload.success
+            state.error=null
+            
+            state.product=action?.payload?.product
+
+            
+          })
+          .addCase(updateProduct.rejected,(state,action)=>{
+            state.loading=false
+            
+            state.error=action.payload
+            
+          })
+
     }
 })
 
