@@ -150,7 +150,7 @@ export const resetPassword=createAsyncThunk('user/resetPassword',async({token,us
 
           const response=await axios.post(`/api/v1/reset/${token}`,userData,config)
 
-          console.log("reset password",response)
+        //   console.log("reset password",response)
 
           return response.data
     }catch(error)
@@ -203,7 +203,7 @@ const userSlice=createSlice({
             state.isAuthenticated=Boolean(action?.payload?.user)
         })
         .addCase(register.rejected,(state,action)=>{
-            console.log("error ",action)
+            // console.log("error ",action)
             state.loading=false
             state.error=action?.payload?.message ||"Registration failed please try again letter "
             state.user=null
@@ -322,7 +322,7 @@ const userSlice=createSlice({
             // console.log("error ",action)
             state.loading=false
             state.error=action?.payload?.message || "update Password Failed please try again letter"
-            console.log("action ",action?.payload)
+            // console.log("action ",action?.payload)
             // state.user=null
             // state.isAuthenticated=false
         })

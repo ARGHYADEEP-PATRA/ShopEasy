@@ -68,7 +68,7 @@ function OrderCofirm() {
                         {cartItems.map((item)=>(
 
                         <tr>
-                            <td><img src={item.image} alt={item.name}/></td>
+                            <td><img className='order-product-image' src={item.image} alt={item.name}/></td>
                             <td>{item.name}</td>
                             <td>{item.price}</td>
                             <td>{item.quantity}</td>

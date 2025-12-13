@@ -72,10 +72,10 @@ function Register() {
         formData.set('avatar',avatar);
         // console.log(formData.entries())
 
-        for(let pair of formData.entries())
-        {
-            console.log(pair[0]+'-'+pair[1])
-        }
+        // for(let pair of formData.entries())
+        // {
+        //     console.log(pair[0]+'-'+pair[1])
+        // }
 
         dispatch(register(formData))
 

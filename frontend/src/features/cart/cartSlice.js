@@ -8,7 +8,7 @@ export const addItemsToCart=createAsyncThunk('cart/addItemsToCart',async({id,qua
 
             const {data}=await axios.get(`/api/v1/product/${id}`)
 
-            // console.log("add items cart data",data)
+            // console.log("add items cart data",data,data?.product?._id)
 
             return {
                 product:data?.product?._id,

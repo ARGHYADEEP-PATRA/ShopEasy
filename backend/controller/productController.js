@@ -150,6 +150,10 @@ export const deleteProduct = handleAsyncError(async (req, res, next) => {
    if (!product) {
       return next(new HandleError("Product not found", 404))
    }
+   for(let i=0;i<product.images.length;i++)
+   {
+      await cloudinary.uploader.destroy(product.images[i].public_id)
+   }
    res.status(200).json({
       success: true,
       message: "Product Deleted successfully"
@@ -248,9 +252,9 @@ export const deleteReview = handleAsyncError(async (req, res, next) => {
       return next(new HandleError("Product not found", 400))
    }
 
-   console.log()
+   
    const reviews = product.reviews.filter(review => {
-      console.log(review._id.toString(), req.query.id.toString(), review._id.toString() !== req.query.id.toString())
+      // console.log(review._id.toString(), req.query.id.toString(), review._id.toString() !== req.query.id.toString())
       return review._id.toString() !== req.query.id.toString()
    }
    )
@@ -258,7 +262,7 @@ export const deleteReview = handleAsyncError(async (req, res, next) => {
 
 
 
-   console.log(reviews)
+   // console.log(reviews)
    let sum = 0
    reviews.forEach(review => {
       sum += review.rating

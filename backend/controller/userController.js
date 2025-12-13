@@ -103,15 +103,15 @@ export const requestPasswordReset=handleAsyncError(async(req,res,next)=>{
      let resetToken
      try{
        resetToken=user.generatePasswordResetToken()
-       console.log(resetToken)
+    //    console.log(resetToken)
        await user.save({validateBeforeSave:false})
 
      }catch(err){
-        console.log(err)
+        // console.log(err)
           return next(new HandleError("Could not save reset token please try again later",500))
      }
      const resetPasswordUrl=`${req.protocol}://${req.get('host')}/reset/${resetToken}`
-     console.log(resetPasswordUrl)
+    //  console.log(resetPasswordUrl)
      const message=`Use the following link to reset your password:${resetPasswordUrl}.\n\n this link will expire in 30 minutes.\n\n If you didn't request a password reset , Please ignore this message`
      try{
        //Send Email
@@ -321,7 +321,8 @@ export const deleteUser=handleAsyncError(async(req,res,next)=>{
    {
     return next(new HandleError("User not exist",400))
    }
-
+   const imageId=user.avatar.public_id
+   await cloudinary.uploader.destroy(imageId)
    await User.findByIdAndDelete(req.params.id)
 
     res.status(200)

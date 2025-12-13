@@ -4,7 +4,7 @@ import PageTitle from '../Components/PageTitle'
 import Navbar from '../Components/Navbar'
 import Footer from '../Components/Footer'
 import { useDispatch, useSelector } from 'react-redux'
-import { fetchAdminProducts, removeError } from '../features/admin/adminSlice'
+import { deleteProduct, fetchAdminProducts, removeError, removeSuccess } from '../features/admin/adminSlice'
 import { toast } from 'react-toastify'
 import Loader from '../Components/Loader'
 import { Link } from 'react-router-dom'
@@ -12,7 +12,7 @@ import { Delete, Edit } from '@mui/icons-material'
 
 function ProductsList() {
 
-  const { products, loading, error } = useSelector(state => state.admin)
+  const { products, loading, error,deleting } = useSelector(state => state.admin)
 
   const dispatch = useDispatch()
   // console.log(products)
@@ -28,6 +28,24 @@ function ProductsList() {
       dispatch(removeError())
     }
   })
+
+  const handleDelete=(productId)=>{
+    
+     const isConfirmed=window.confirm('Are you want to delete the product? ')
+    //  console.log(isConfirmed)
+    if(isConfirmed)
+    {
+      dispatch(deleteProduct(productId)).then((action)=>{
+        // console.log(action.type)
+        if(action.type=='admin/deleteProduct/fulfilled')
+        {
+          // console.log("successed")
+          toast.success("Product Deleted successfully",{position:"top-center",autoClose:3000})
+          dispatch(removeSuccess())
+        }
+      })
+    }
+  }
 
   if(!products||products.length==0)
   {
@@ -84,12 +102,9 @@ function ProductsList() {
                         >
                           <Edit />
                         </Link>
-                        <Link
-                          className="action-icon delete-icon"
-                          to={`/admin/product/${item._id}`}
-                        >
-                          <Delete />
-                        </Link></td>
+
+                        <button className="action-icon delete-icon" onClick={()=>handleDelete(item._id)} disabled={deleting[item._id]} >{deleting[item._id]?<Loader/> :<Delete />}</button>
+                       </td>
                 </tr>
 
               ))

@@ -38,9 +38,9 @@ export const getAllMyOrder = createAsyncThunk('order/getAllMyOrder', async (_, {
 
 
 //get order details
-export const getOrderDetails = createAsyncThunk('order/getOrderDetails', async (orderID, { rejectWithValue }) => {
+export const getOrderDetails = createAsyncThunk('order/getOrderDetails', async (orderId, { rejectWithValue }) => {
     try {
-        const {data}=await axios.get(`/api/v1/order/${orderID}`)
+        const {data}=await axios.get(`/api/v1/order/${orderId}`)
 
         return data
         
@@ -94,7 +94,7 @@ const orderSlice = createSlice({
         .addCase(getAllMyOrder.fulfilled,(state,action)=>{
             state.loading=false
             state.orders=action.payload?.orders
-            state.success=action.payload?.success
+            // state.success=action.payload?.success
         })
         .addCase(getAllMyOrder.rejected,(state,action)=>{
             state.loading=false
@@ -112,7 +112,7 @@ const orderSlice = createSlice({
         .addCase(getOrderDetails.fulfilled,(state,action)=>{
             state.loading=false
             state.order=action.payload?.order
-            state.success=action.payload?.success
+            // state.success=action.payload?.success
         })
         .addCase(getOrderDetails.rejected,(state,action)=>{
             state.loading=false

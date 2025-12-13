@@ -95,6 +95,7 @@ export const updateOrderStatus=handleAsyncError(async(req,res,next)=>{
     {
         return next(new HandleError("This order is already been delevered",400))
     }
+    // console.log(order)
 
     
 
@@ -102,7 +103,11 @@ export const updateOrderStatus=handleAsyncError(async(req,res,next)=>{
     if(order.orderStatus==="Delivered")
     {
         order.deliveredAt=Date.now()
-        await Promise.all(order.orderedItems.map(item=>updateQuantity(item.product,item.quantity)))
+        
+        await Promise.all(order.orderedItems.map((item)=>{
+                // console.log(item.product._id,typeof item.product)
+                return updateQuantity(item.product,item.quantity)
+            }))
     }
 
     await order.save({validateBeforeSave:false})
@@ -114,11 +119,18 @@ export const updateOrderStatus=handleAsyncError(async(req,res,next)=>{
 })
 
 async function updateQuantity(id,quantity) {
+    // const stringId = id.toHexString();   // clean string
+    
+    // console.log(stringId); 
     const product=await Product.findById(id)
     // console.log(product)
     if(!product)
     {
-        return next(new HandleError("Product not found",404))
+        throw new Error ("Product not found")
+    }
+    if(product.stock==0||quantity>product.stock)
+    {
+       throw new Error("Product can not be delivered because the product is already out of stock or the quantity of product is getter than number of product in stock  ")
     }
     product.stock-=quantity
     await product.save({validateBeforeSave:false})

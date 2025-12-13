@@ -1,11 +1,31 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import '../AdminStyles/Dashboard.css'
 import PageTitle from '../Components/PageTitle'
 import { AddBox, AttachMoney, CheckCircle, Dashboard, Error, Instagram, Inventory, LinkedIn, People, ShoppingCart, Star, YouTube } from '@mui/icons-material'
 import Navbar from '../Components/Navbar'
 import { Link } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchAdminProducts, fetchAllOrders } from '../features/admin/adminSlice'
 
 function AdminDashboard() {
+
+    const {products,orders,totalAmount}=useSelector(state=>state.admin)
+    const dispatch=useDispatch()
+    // console.log(orders)
+
+    useEffect(()=>{
+        dispatch(fetchAdminProducts())
+        dispatch(fetchAllOrders())
+    },[])
+
+    const totalProducts=products.length
+    const totalOrders=orders.length
+    const outOfStock=products.filter(product=>product.stock==0).length
+    const inStock=products.filter(product=>product.stock>0).length
+    const totalReviews=products.reduce((acc,product)=>{
+        return acc+(product.reviews.length||0)
+    },0)
+
     return (
         <div>
             <PageTitle title="Admin Dashboard" />
@@ -45,7 +65,7 @@ function AdminDashboard() {
                         </div>
                         <div className="nav-section">
                             <h3>Reviews</h3>
-                            <Link to="/admin/reviewId">
+                            <Link to="/admin/reviews">
                                 <Star className='nav-icon' />
                                 All Reviews
                             </Link>
@@ -59,32 +79,32 @@ function AdminDashboard() {
                         <div className="stat-box">
                             <Inventory className='icon' />
                             <h3>Total Products</h3>
-                            <p>4</p>
+                            <p>{totalProducts}</p>
                         </div>
                         <div className="stat-box">
                             <ShoppingCart className='icon' />
                             <h3>Total Orders</h3>
-                            <p>5</p>
+                            <p>{totalOrders}</p>
                         </div>
                         <div className="stat-box">
                             <Star className='icon' />
                             <h3>Total Reviews</h3>
-                            <p>15</p>
+                            <p>{totalReviews}</p>
                         </div>
                         <div className="stat-box">
                             <AttachMoney className='icon' />
                             <h3>Total Revinue</h3>
-                            <p>1234</p>
+                            <p>{totalAmount?.toFixed(2)}</p>
                         </div>
                         <div className="stat-box">
                             <Error className='icon' />
                             <h3>Out of Stock</h3>
-                            <p>2</p>
+                            <p>{outOfStock}</p>
                         </div>
                         <div className="stat-box">
                             <CheckCircle className='icon' />
                             <h3>In Stock</h3>
-                            <p>4</p>
+                            <p>{inStock}</p>
                         </div>
                     </div>
 

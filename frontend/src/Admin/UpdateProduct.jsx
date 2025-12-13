@@ -84,7 +84,7 @@ function UpdateProduct() {
     }
 
     const updateProductSubmit = (e) => {
-        console.log("first")
+       
         e.preventDefault()
         const myForm = new FormData()
         myForm.set('name', name)
@@ -97,7 +97,6 @@ function UpdateProduct() {
         imagePreview.forEach((img) => {
             myForm.append("image", img)
         })
-        console.log("confirm1")
         dispatch(updateProduct({ id, productData: myForm }))
     }
 
